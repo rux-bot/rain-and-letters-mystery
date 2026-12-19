@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>雨夜回信：旧书店的第十七封信</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNiIgZmlsbD0iIzJjMWUxNiIvPjxjaXJjbGUgY3g9IjE2IiBjeT0iMTQiIHI9IjEwIiBmaWxsPSIjZjNiNjY0IiBmaWxsLW9wYWNpdHk9IjAuMjIiLz48cGF0aCBkPSJNMTAgMTVoMTJsLTIuMi02LjVoLTcuNnoiIGZpbGw9IiNlNTlhM2MiIHN0cm9rZT0iI2Y3ZDA4YSIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cmVjdCB4PSIxNSIgeT0iMTUiIHdpZHRoPSIyIiBoZWlnaHQ9IjgiIGZpbGw9IiNjOThhNGIiLz48cmVjdCB4PSIxMSIgeT0iMjMiIHdpZHRoPSIxMCIgaGVpZ2h0PSIyLjQiIHJ4PSIxLjIiIGZpbGw9IiM4YjVhMmIiLz48L3N2Zz4="
+  />
+  <link rel="stylesheet" href="./src/styles/main.css" />
+</head>
+<body>
+  <div id="rain-overlay" class="rain-overlay" aria-hidden="true">
+    <div class="rain-layer rain-layer--back"></div>
+    <div class="rain-layer rain-layer--front"></div>
+  </div>
+  <div class="lamp-vignette" aria-hidden="true"></div>
+
+  <div id="app" class="app-root">
+    <!-- 标题页 -->
+    <section id="title-screen" class="title-screen" data-testid="title-screen" aria-label="标题页">
+      <div class="title-card parchment-panel">
+        <p class="title-eyebrow">单人沉浸式温情情感剧本杀</p>
+        <h1 class="title-heading">雨夜回信</h1>
+        <p class="title-subheading">旧书店的第十七封信</p>
+        <div class="title-divider" aria-hidden="true"><span>✦</span></div>
+        <p class="title-synopsis">
+          秋雨落回老巷深处的“拾光旧书店”。<br />
+          一盏未曾熄灭的琥珀台灯、一座停在 17:40 的老挂钟、一只锁着十六封未寄信的雪松木盒——<br />
+          推开木门，替三年前仓促离去的自己，读完那场雨里的沉默与守望。
+        </p>
+
+        <div class="title-actions">
+          <button
+            type="button"
+            id="btn-continue"
+            class="btn btn--primary"
+            data-testid="btn-continue"
+            hidden
+          >
+            继续上次的雨夜
+          </button>
+          <button
+            type="button"
+            id="btn-start"
+            class="btn btn--primary"
+            data-testid="btn-start"
+          >
+            开始新的雨夜
+          </button>
+          <button
+            type="button"
+            id="btn-sources-info"
+            class="btn btn--ghost"
+            data-testid="btn-sources-info"
+          >
+            剧本参考与素材来源
+          </button>
+        </div>
+
+        <p class="title-footnote">建议开启声音体验钢琴配乐与细雨声 · 全程约 10–15 分钟</p>
+      </div>
+    </section>
+
+    <!-- 游戏主剧场壳层 -->
+    <div id="game-shell" class="game-shell" hidden>
+      <header class="hud-bar" aria-label="状态栏">
+        <div class="hud-left">
+          <span class="hud-brand">拾光旧书店</span>
+          <span class="hud-act-badge" data-testid="hud-act" id="hud-act">序幕</span>
+        </div>
+        <div class="hud-controls">
+          <button
+            type="button"
+            id="btn-audio-toggle"
+            class="btn btn--hud"
+            data-testid="btn-audio-toggle"
+            aria-pressed="false"
+          >
+            声音：开启
+          </button>
+          <button
+            type="button"
+            id="btn-clue-drawer"
+            class="btn btn--hud"
+            data-testid="btn-clue-drawer"
+          >
+            证物袋 <span id="clue-count-badge" class="clue-badge">0</span>
+          </button>
+          <button
+            type="button"
+            id="btn-restart"
+            class="btn btn--hud btn--subtle"
+            data-testid="btn-restart"
+          >
+            重新开始
+          </button>
+        </div>
+      </header>
+
+      <!-- 主舞台 -->
+      <main id="stage-view" class="stage-view" aria-live="polite">
+        <div class="stage-grid">
+          <figure class="scene-frame">
+            <img
+              id="scene-image"
+              class="scene-image"
+              data-testid="scene-image"
+              alt="旧书店雨夜场景"
+            />
+            <figcaption id="scene-caption" class="scene-caption"></figcaption>
+          </figure>
+
+          <section class="story-column parchment-panel">
+            <div class="narrative-header">
+              <span id="speaker-tag" class="speaker-tag">旁白</span>
+            </div>
+
+            <div
+              id="narrative-box"
+              class="narrative-box"
+              data-testid="narrative-box"
+            ></div>
+
+            <!-- 热点探索区 -->
+            <div id="hotspots-section" class="hotspots-section" hidden>
+              <div class="section-label">场景探索 · 点击检视旧物</div>
+              <div id="hotspots-list" class="hotspots-list"></div>
+              <div id="hotspot-reaction" class="hotspot-reaction" hidden></div>
+            </div>
+
+            <!-- 解谜 / 仪式交互区 -->
+            <div id="puzzle-mount" class="puzzle-mount" hidden></div>
+
+            <!-- 推进与分支选择区 -->
+            <div id="actions-bar" class="actions-bar"></div>
+          </section>
+        </div>
+      </main>
+
+      <!-- 结局与全视角复盘 -->
+      <section
+        id="ending-screen"
+        class="ending-screen"
+        data-testid="ending-screen"
+        hidden
+      ></section>
+    </div>
+
+    <!-- 证物抽屉 -->
+    <aside
+      id="clue-drawer"
+      class="clue-drawer"
+      data-testid="clue-drawer"
+      aria-label="证物袋"
+      hidden
+    >
+      <div class="drawer-backdrop" data-drawer-close></div>
+      <div class="drawer-panel">
+        <header class="drawer-header">
+          <div>
+            <h2>旧书店证物袋</h2>
+            <p id="drawer-subtitle" class="drawer-subtitle">每一件旧物，都藏着未曾说出口的话。</p>
+          </div>
+          <button
+            type="button"
+            id="btn-close-drawer"
+            class="btn btn--ghost btn--sm"
+            data-testid="btn-close-drawer"
+            aria-label="关闭证物袋"
+          >
+            关闭
+          </button>
+        </header>
+        <div id="clue-cards-list" class="clue-cards-list"></div>
+      </div>
+    </aside>
+
+    <!-- 线索放大检视弹窗 -->
+    <div
+      id="clue-detail"
+      class="modal-overlay"
+      data-testid="clue-detail"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="clue-detail-title"
+      hidden
+    >
+      <div class="modal-backdrop" data-detail-close></div>
+      <div class="modal-card modal-card--clue parchment-panel">
+        <div class="modal-top">
+          <div id="clue-detail-badge" class="doc-badge"></div>
+          <button
+            type="button"
+            id="btn-close-detail"
+            class="btn btn--ghost btn--sm"
+            aria-label="关闭线索详情"
+          >
+            返回证物袋
+          </button>
+        </div>
+        <div class="clue-detail-body">
+          <div class="clue-detail-media">
+            <img id="clue-detail-img" class="clue-detail-img" alt="线索实物照" />
+          </div>
+          <div class="clue-detail-text">
+            <h3 id="clue-detail-title" class="clue-detail-title"></h3>
+            <p id="clue-detail-subtitle" class="clue-detail-subtitle"></p>
+            <div id="clue-detail-paragraphs" class="clue-detail-paragraphs"></div>
+
+            <div class="clue-flip-area">
+              <button
+                type="button"
+                id="btn-flip-clue"
+                class="btn btn--secondary btn--sm"
+                data-testid="btn-flip-clue"
+                aria-expanded="false"
+              >
+                翻面 / 查看细节批注
+              </button>
+              <div
+                id="clue-hidden-note"
+                class="clue-hidden-note"
+                data-testid="clue-hidden-note"
+                hidden
+              ></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 剧本参考与素材来源弹窗 -->
+    <div
+      id="sources-modal"
+      class="modal-overlay"
+      data-testid="sources-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="sources-modal-title"
+      hidden
+    >
+      <div class="modal-backdrop" data-sources-close></div>
+      <div class="modal-card modal-card--sources parchment-panel">
+        <header class="modal-header">
+          <h2 id="sources-modal-title">剧本创作参考与本地素材授权说明</h2>
+          <button
+            type="button"
+            id="btn-close-sources"
+            class="btn btn--ghost btn--sm"
+            data-testid="btn-close-sources"
+          >
+            关闭
+          </button>
+        </header>
+        <div id="sources-modal-body" class="sources-modal-body"></div>
+      </div>
+    </div>
+
+    <!-- 重开确认弹窗 -->
+    <div
+      id="restart-modal"
+      class="modal-overlay"
+      data-testid="restart-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="restart-modal-title"
+      hidden
+    >
+      <div class="modal-backdrop" data-restart-cancel></div>
+      <div class="modal-card modal-card--confirm parchment-panel">
+        <h2 id="restart-modal-title">确认重新开始吗？</h2>
+        <p class="confirm-text">
+          重新开始会清空当前的线索记录、解谜进度与已写的回信，回到雨夜开端。
+        </p>
+        <div class="confirm-actions">
+          <button
+            type="button"
+            id="btn-cancel-restart"
+            class="btn btn--ghost"
+            data-testid="btn-cancel-restart"
+          >
+            再留一会儿
+          </button>
+          <button
+            type="button"
+            id="btn-confirm-restart"
+            class="btn btn--danger"
+            data-testid="btn-confirm-restart"
+          >
+            确认重开
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 通道本地音频容器（禁止挂载空 src=""） -->
+    <div id="audio-channels" hidden aria-hidden="true">
+      <audio id="audio-bgm" preload="metadata" loop></audio>
+      <audio id="audio-rain" preload="metadata" loop></audio>
+      <audio id="audio-sfx" preload="metadata"></audio>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

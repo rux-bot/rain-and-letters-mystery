@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 1,
+  "scriptReferences": [
+    {
+      "title": "《日日是好日》剧本杀无剧透测评与温情治愈叙事参考",
+      "url": "https://www.gamersky.com/handbook/202206/1494897.shtml",
+      "purpose": "借鉴日常微空间、细碎伏笔与“笑中带泪、非硬煽情”的温情治愈节奏"
+    },
+    {
+      "title": "《告别诗》剧本杀测评与时间线错位情感复盘参考",
+      "url": "https://www.gamersky.com/handbook/202208/1510526.shtml",
+      "purpose": "借鉴“时间线错位 + 记忆盲区 + 实物信物串联”的迟到和解与复盘结构"
+    },
+    {
+      "title": "《就像风一样》温情亲情向剧本杀实测与情感闭环参考",
+      "url": "https://www.sina.cn/news/article/comos_nizputw1635575.html",
+      "purpose": "借鉴轻量推理配合高浓度亲情陪伴、释放遗憾的治愈情感落点"
+    },
+    {
+      "title": "Story-to-game (JSON 驱动分支互动叙事结构参考)",
+      "url": "https://github.com/Shanyin-ai/Story-to-game",
+      "purpose": "参考节点化 JSON/JS 剧情状态流转与分支选项建模"
+    },
+    {
+      "title": "WebGAL (开源网页视觉小说与声画状态切换参考)",
+      "url": "https://github.com/OpenWebGAL/WebGAL",
+      "purpose": "参考纯前端场景图切换、BGM/音效双通道与逐段文本呈现体验"
+    },
+    {
+      "title": "ai-murder-mystery (开源剧本杀证物线索与阶段推进参考)",
+      "url": "https://github.com/ScottishFold007/ai-murder-mystery",
+      "purpose": "参考线索收集、阶段推理关卡与全视角复盘的数据抽象"
+    },
+    {
+      "title": "easy-langent (剧本杀背景、人物与线索分层建模参考)",
+      "url": "https://github.com/datawhalechina/easy-langent",
+      "purpose": "参考人物动机、线索归属与隐藏真相的分层结构设计"
+    }
+  ],
+  "assets": [
+    {
+      "id": "bgm_gymnopedie",
+      "localPath": "./assets/audio/bgm_gymnopedie.mp3",
+      "type": "audio",
+      "bytes": 2633024,
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Gymnopedie_No._1..ogg",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Gymnopedie_No._1..ogg",
+      "license": "CC0",
+      "attribution": "Erik Satie (perf. Teknopazzo)",
+      "modified": true,
+      "modificationNote": "Transcoded from source OGG to MP3 (libmp3lame -q:a 2) via ffmpeg for cross-browser / Safari / iOS compatibility"
+    },
+    {
+      "id": "bgm_chopin_nocturne",
+      "localPath": "./assets/audio/bgm_chopin_nocturne.mp3",
+      "type": "audio",
+      "bytes": 2457475,
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Chopin_Nocturne_No._2_in_E_Flat_Major,_Op._9.ogg",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/0/04/Chopin_Nocturne_No._2_in_E_Flat_Major%2C_Op._9.ogg",
+      "license": "CC0",
+      "attribution": "Frédéric Chopin (perf. Peter Johnston)",
+      "modified": true,
+      "modificationNote": "Transcoded from source OGG to MP3 (libmp3lame -q:a 2) via ffmpeg for cross-browser / Safari / iOS compatibility"
+    },
+    {
+      "id": "amb_rain",
+      "localPath": "./assets/audio/amb_rain.mp3",
+      "type": "audio",
+      "bytes": 252804,
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Sound_of_rain.ogg",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Sound_of_rain.ogg",
+      "license": "CC BY-SA 3.0",
+      "attribution": "Effib",
+      "modified": true,
+      "modificationNote": "Transcoded from source OGG to MP3 (libmp3lame -q:a 2) via ffmpeg for cross-browser / Safari / iOS compatibility"
+    },
+    {
+      "id": "sfx_clock",
+      "localPath": "./assets/audio/sfx_clock.mp3",
+      "type": "audio",
+      "bytes": 384290,
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Clock_ticking.ogg",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/5/56/Clock_ticking.ogg",
+      "license": "Public Domain",
+      "attribution": "natalie",
+      "modified": true,
+      "modificationNote": "Transcoded from source OGG to MP3 (libmp3lame -q:a 2) via ffmpeg for cross-browser / Safari / iOS compatibility"
+    },
+    {
+      "id": "sfx_page_turn",
+      "localPath": "./assets/audio/sfx_page_turn.mp3",
+      "type": "audio",
+      "bytes": 40632,
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Turning_a_page.ogg",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Turning_a_page.ogg",
+      "license": "Public Domain",
+      "attribution": "planish",
+      "modified": true,
+      "modificationNote": "Transcoded from source OGG to MP3 (libmp3lame -q:a 2) via ffmpeg for cross-browser / Safari / iOS compatibility"
+    },
+    {
+      "id": "sfx_doorbell",
+      "localPath": "./assets/audio/sfx_doorbell.mp3",
+      "type": "audio",
+      "bytes": 116737,
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Doorbell-old-tring.ogg",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Doorbell-old-tring.ogg",
+      "license": "Public Domain",
+      "attribution": "Wikimedia Commons contributor",
+      "modified": true,
+      "modificationNote": "Transcoded from source OGG to MP3 (libmp3lame -q:a 2) via ffmpeg for cross-browser / Safari / iOS compatibility"
+    },
+    {
+      "id": "sfx_chime",
+      "localPath": "./assets/audio/sfx_chime.mp3",
+      "type": "audio",
+      "bytes": 225144,
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:415061_gsb1039_clock-chime-tubebells-handbells-vibes.wav",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/0/01/415061_gsb1039_clock-chime-tubebells-handbells-vibes.wav",
+      "license": "CC0",
+      "attribution": "gsb1039",
+      "modified": true,
+      "modificationNote": "Transcoded from source WAV to MP3 (libmp3lame -q:a 2) via ffmpeg for cross-browser / Safari / iOS compatibility"
+    },
+    {
+      "id": "scene_rain_window",
+      "localPath": "./assets/images/scene_rain_window.jpg",
+      "type": "image",
+      "bytes": 254496,
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Rain_drops_on_a_glass.jpg",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/0/04/Rain_drops_on_a_glass.jpg",
+      "license": "CC BY-SA 4.0",
+      "attribution": "Chinmayee Mishra",
+      "modified": true,
+      "modificationNote": "Resized proportionally from 3264px to 1600px wide JPEG (-q:v 3) via ffmpeg"
+    },
+    {
+      "id": "scene_cozy_coffee",
+      "localPath": "./assets/images/scene_cozy_coffee.jpg",
+      "type": "image",
+      "bytes": 61621,
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Hot_Coffee_on_a_rainy_day_-_Flickr_-_DeaPeaJay.jpg",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Hot_Coffee_on_a_rainy_day_-_Flickr_-_DeaPeaJay.jpg",
+      "license": "CC BY-SA 2.0",
+      "attribution": "DeaPeaJay",
+      "modified": true,
+      "modificationNote": "Resized proportionally from 3601px to 1600px wide JPEG (-q:v 3) via ffmpeg"
+    },
+    {
+      "id": "scene_bookshop",
+      "localPath": "./assets/images/scene_bookshop.jpg",
+      "type": "image",
+      "bytes": 74545,
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Buchladen.jpg",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Buchladen.jpg",
+      "license": "Public Domain",
+      "attribution": "Wikimedia Commons",
+      "modified": false,
+      "modificationNote": null
+    },
+    {
+      "id": "scene_cosy_night",
+      "localPath": "./assets/images/scene_cosy_night.jpg",
+      "type": "image",
+      "bytes": 189554,
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Rainy_cosy_night_with_coffee_and_acoustics.jpg",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Rainy_cosy_night_with_coffee_and_acoustics.jpg",
+      "license": "CC BY-SA 4.0",
+      "attribution": "HolyCrocsEmperor",
+      "modified": true,
+      "modificationNote": "Resized proportionally from 2000px to 1600px wide JPEG (-q:v 3) via ffmpeg"
+    },
+    {
+      "id": "scene_dawn_cleared",
+      "localPath": "./assets/images/scene_dawn_cleared.jpg",
+      "type": "image",
+      "bytes": 159165,
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Rain_is_gone_-_Flickr_-_shioshvili.jpg",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Rain_is_gone_-_Flickr_-_shioshvili.jpg",
+      "license": "CC BY-SA 2.0",
+      "attribution": "shioshvili",
+      "modified": true,
+      "modificationNote": "Resized proportionally from 2048px to 1600px wide JPEG (-q:v 3) via ffmpeg"
+    },
+    {
+      "id": "prop_old_letter",
+      "localPath": "./assets/images/prop_old_letter.jpg",
+      "type": "image",
+      "bytes": 411974,
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Old_letter_-_Agadir_1988.jpg",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Old_letter_-_Agadir_1988.jpg",
+      "license": "Public Domain",
+      "attribution": "Unknown author",
+      "modified": true,
+      "modificationNote": "Resized proportionally from 2730px to 1600px wide JPEG (-q:v 3) via ffmpeg"
+    },
+    {
+      "id": "prop_handwritten_note",
+      "localPath": "./assets/images/prop_handwritten_note.jpg",
+      "type": "image",
+      "bytes": 489849,
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Frances_(Appleton)_Longfellow_to_Emmeline_(Austin)_Wadsworth,_7_July_1839_(c81b1e4a-7b57-40fc-8f34-e467680f28f2).jpg",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/7/71/Frances_%28Appleton%29_Longfellow_to_Emmeline_%28Austin%29_Wadsworth%2C_7_July_1839_%28c81b1e4a-7b57-40fc-8f34-e467680f28f2%29.jpg",
+      "license": "Public Domain",
+      "attribution": "Fanny Longfellow",
+      "modified": true,
+      "modificationNote": "Resized proportionally from 2543px to 1600px wide JPEG (-q:v 3) via ffmpeg"
+    },
+    {
+      "id": "prop_old_clock",
+      "localPath": "./assets/images/prop_old_clock.jpg",
+      "type": "image",
+      "bytes": 68719,
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Old_Clock_Close_Up.jpg",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Old_Clock_Close_Up.jpg",
+      "license": "CC BY-SA 4.0",
+      "attribution": "Illymarry",
+      "modified": true,
+      "modificationNote": "Resized proportionally from 5472px to 1600px wide JPEG (-q:v 3) via ffmpeg"
+    },
+    {
+      "id": "prop_pressed_flower",
+      "localPath": "./assets/images/prop_pressed_flower.jpg",
+      "type": "image",
+      "bytes": 426042,
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Pressed_flower.jpg",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Pressed_flower.jpg",
+      "license": "CC BY-SA 4.0",
+      "attribution": "Geo_Lightspeed7",
+      "modified": true,
+      "modificationNote": "Resized proportionally from 3264px to 1600px wide JPEG (-q:v 3) via ffmpeg"
+    },
+    {
+      "id": "prop_antique_key",
+      "localPath": "./assets/images/prop_antique_key.jpg",
+      "type": "image",
+      "bytes": 195337,
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Modern_key_(FindID_777015).jpg",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Modern_key_%28FindID_777015%29.jpg",
+      "license": "CC BY 2.0",
+      "attribution": "West Yorkshire Archaeology Advisory Service",
+      "modified": true,
+      "modificationNote": "Resized proportionally from 5799px to 1600px wide JPEG (-q:v 3) via ffmpeg"
+    }
+  ]
+}

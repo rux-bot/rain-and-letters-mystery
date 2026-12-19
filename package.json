@@ -1,0 +1,11 @@
+{
+  "name": "rain-and-letters-mystery",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "《雨夜回信：旧书店的第十七封信》——零外网依赖单人沉浸式温情情感剧本杀",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "python tests/verify_all.py"
+  }
+}
